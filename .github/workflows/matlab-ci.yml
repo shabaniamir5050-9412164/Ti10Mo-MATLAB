@@ -1,0 +1,19 @@
+name: MATLAB CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  run-matlab:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up MATLAB
+        uses: matlab-actions/setup-matlab@v2
+
+      - name: Smoke test (check function exists)
+        run: |
+          matlab -batch "try, which Ti10Mo_Fig7_like_v2; disp('MATLAB sees the function.'); catch ME, disp(getReport(ME,'extended')); exit(1); end; exit(0);"
